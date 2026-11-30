@@ -294,7 +294,7 @@ export const IsolatedDecl: UnpluginInstance<Options | undefined, false> =
         ? output.format
         : [output.format || 'esm']
       for (const format of formats) {
-        const entryFileNames = `[entryName].${extFormatMap.get(format) || 'js'}`
+        const entryFileNames = `[name].${extFormatMap.get(format) || 'js'}`
         for (const [srcFilename, { s, imports, map, ext }] of Object.entries(
           outputFiles,
         )) {
