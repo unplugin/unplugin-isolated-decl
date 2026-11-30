@@ -31,11 +31,7 @@ import {
   shouldAddIndex,
   stripExt,
 } from './core/utils.ts'
-import type {
-  JsPlugin,
-  NormalizedConfig,
-  ResolvedCompilation,
-} from '@farmfe/core'
+import type { JsPlugin, ResolvedCompilation } from '@farmfe/core'
 import type { PluginBuild } from 'esbuild'
 import type {
   NormalizedInputOptions,
@@ -276,7 +272,7 @@ export const IsolatedDecl: UnpluginInstance<Options | undefined, false> =
     }
 
     function farmRenderStart(
-      config: NormalizedConfig['compilationConfig']['config'],
+      config: Parameters<NonNullable<JsPlugin['renderStart']>['executor']>[0],
     ) {
       const { input = {}, output = {} } = config as ResolvedCompilation
       const { inputBase, entryMap } = resolveEntry(
@@ -294,55 +290,52 @@ export const IsolatedDecl: UnpluginInstance<Options | undefined, false> =
         ['mjs', 'js'],
       ])
 
-      // TODO format normalizeName `entryFilename` `filenames`
-      output.entryFilename = '[entryName].[ext]'
+      const formats = Array.isArray(output.format)
+        ? output.format
+        : [output.format || 'esm']
+      for (const format of formats) {
+        const entryFileNames = `[entryName].${extFormatMap.get(format) || 'js'}`
+        for (const [srcFilename, { s, imports, map, ext }] of Object.entries(
+          outputFiles,
+        )) {
+          let emitName = rewriteImports(
+            s,
+            imports,
+            entryMap,
+            inputBase,
+            entryFileNames,
+            srcFilename,
+          )
 
-      output.entryFilename = output.entryFilename.replace(
-        '[ext]',
-        extFormatMap.get(output.format || 'esm') || 'js',
-      )
+          let source = s.toString()
+          if (options.patchCjsDefaultExport && emitName.endsWith('.d.cts')) {
+            source = patchCjsDefaultExport(source)
+          }
 
-      const entryFileNames = output.entryFilename
-      for (const [srcFilename, { s, imports, map, ext }] of Object.entries(
-        outputFiles,
-      )) {
-        let emitName = rewriteImports(
-          s,
-          imports,
-          entryMap,
-          inputBase,
-          entryFileNames,
-          srcFilename,
-        )
+          if (options.extraOutdir) {
+            emitName = path.join(options.extraOutdir || '', emitName)
+          }
 
-        let source = s.toString()
-        if (options.patchCjsDefaultExport && emitName.endsWith('.d.cts')) {
-          source = patchCjsDefaultExport(source)
-        }
-
-        if (options.extraOutdir) {
-          emitName = path.join(options.extraOutdir || '', emitName)
-        }
-
-        debug('[farm] emit dts file:', emitName)
-        const outDir = output.path
-        if (options.sourceMap && map && outDir) {
-          source = appendMapUrl(source, emitName)
+          debug('[farm] emit dts file:', emitName)
+          const outDir = output.path
+          if (options.sourceMap && map && outDir) {
+            source = appendMapUrl(source, emitName)
+            farmPluginContext.emitFile({
+              type: 'asset',
+              fileName: `${emitName}.map`,
+              source: generateDtsMap(
+                map,
+                srcFilename + ext,
+                path.join(outDir, emitName),
+              ),
+            })
+          }
           farmPluginContext.emitFile({
             type: 'asset',
-            fileName: `${emitName}.map`,
-            source: generateDtsMap(
-              map,
-              srcFilename + ext,
-              path.join(outDir, emitName),
-            ),
+            fileName: emitName,
+            source,
           })
         }
-        farmPluginContext.emitFile({
-          type: 'asset',
-          fileName: emitName,
-          source,
-        })
       }
     }
 
@@ -472,9 +465,9 @@ async function resolve(
   } catch {}
 }
 
+const cjsDefaultExportRE =
+  /(?<=(?:[;}]|^)\s*export\s*)(?:\{\s*([\w$]+)\s*as\s+default\s*\}|default\s+([\w$]+))/
+
 function patchCjsDefaultExport(source: string) {
-  return source.replace(
-    /(?<=(?:[;}]|^)\s*export\s*)(?:\{\s*([\w$]+)\s*as\s+default\s*\}|default\s+([\w$]+))/,
-    (_, s1, s2) => `= ${s1 || s2}`,
-  )
+  return source.replace(cjsDefaultExportRE, (_, s1, s2) => `= ${s1 || s2}`)
 }

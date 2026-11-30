@@ -1,6 +1,9 @@
 import path from 'node:path'
 import { createDebug, type Debugger } from 'obug'
 
+const extensionRE = /\.(.?)[jt]sx?$/
+const indexRE = /(?:^|[/\\])index(?:\..+)?$/
+
 export const debug: Debugger = createDebug('unplugin-isolated-decl')
 
 export function lowestCommonAncestor(...filepaths: string[]): string {
@@ -29,7 +32,7 @@ export function lowestCommonAncestor(...filepaths: string[]): string {
 }
 
 export function stripExt(filename: string): string {
-  return filename.replace(/\.(.?)[jt]sx?$/, '')
+  return filename.replace(extensionRE, '')
 }
 
 export function resolveEntry(
@@ -57,7 +60,7 @@ export function resolveEntry(
 }
 
 function endsWithIndex(s: string) {
-  return /(?:^|[/\\])index(?:\..+)?$/.test(s)
+  return indexRE.test(s)
 }
 
 export function shouldAddIndex(id: string, resolved: string): boolean {

@@ -59,10 +59,13 @@ export type OptionsResolved = Overwrite<
   Pick<Options, 'enforce' | 'extraOutdir' | 'rewriteImports' | 'inputBase'>
 >
 
+const defaultIncludeRE = /\.[cm]?tsx?$/
+const defaultExcludeRE = /node_modules/
+
 export function resolveOptions(options: Options): OptionsResolved {
   return {
-    include: options.include || [/\.[cm]?tsx?$/],
-    exclude: options.exclude || [/node_modules/],
+    include: options.include || [defaultIncludeRE],
+    exclude: options.exclude || [defaultExcludeRE],
     enforce: 'enforce' in options ? options.enforce : 'pre',
     sourceMap: options.sourceMap || false,
     transformer: options.transformer || 'oxc',

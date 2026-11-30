@@ -3,6 +3,9 @@ import { debug, stripExt } from './utils.ts'
 import type * as OxcTypes from '@oxc-project/types'
 import type MagicString from 'magic-string'
 
+const declarationExtRE = /\.(.)?[jt]sx?$/
+const relativePathRE = /^\.\.?\//
+
 export type OxcImport = (
   | OxcTypes.ImportDeclaration
   | OxcTypes.ExportAllDeclaration
@@ -39,7 +42,7 @@ export function rewriteImports(
 
   const emitDir = path.dirname(resolvedEntry)
   const emitDtsName = resolvedEntry.replace(
-    /\.(.)?[jt]sx?$/,
+    declarationExtRE,
     (_, s) => `.d.${s || ''}ts`,
   )
   const offset = path.relative(emitDir, srcDirRel)
@@ -71,7 +74,7 @@ export function rewriteImports(
 
       final = final.replaceAll('\\', '/')
       if (final.startsWith('/')) final = `.${final}`
-      if (!/^\.\.?\//.test(final)) final = `./${final}`
+      if (!relativePathRE.test(final)) final = `./${final}`
 
       s.overwrite(i.source.start + 1, i.source.end - 1, final)
     }

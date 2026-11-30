@@ -1,11 +1,13 @@
+minimumReleaseAge: 0
+minimumReleaseAgeExcludePrune: true
+
+trustLockfile: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080 # 7 days
+trustPolicyExcludePrune: true
+
+shellEmulator: true
 allowBuilds:
   '@swc/core': false
   core-js: false
   esbuild: false
-minimumReleaseAge: 0
-shellEmulator: true
-trustLockfile: true
-trustPolicy: no-downgrade
-trustPolicyExclude:
-  - ua-parser-js@1.0.41
-trustPolicyIgnoreAfter: 10080 # 7 days
