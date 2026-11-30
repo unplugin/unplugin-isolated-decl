@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createCompiler, resolveConfig } from '@farmfe/core'
 import { test } from 'vitest'
-import UnpluginIsolatedDecl from '../src/farm'
+import UnpluginIsolatedDecl from '../src/farm.ts'
 
 // Exercise Farm's JavaScript build API with the real plugin (#41).
 test.for([

@@ -2,9 +2,9 @@ import path from 'node:path'
 import { outputToSnapshot } from '@sxzz/test-utils'
 import { build } from 'esbuild'
 import { describe, expect, test } from 'vitest'
-import { dependencies } from '../package.json'
-import UnpluginIsolatedDecl from '../src/esbuild'
-import { expectSnapshot } from './_utils'
+import pkg from '../package.json' with { type: 'json' }
+import UnpluginIsolatedDecl from '../src/esbuild.ts'
+import { expectSnapshot } from './_utils.ts'
 
 describe.concurrent('esbuild', () => {
   const input = path.resolve(__dirname, 'fixtures/basic/main.ts')
@@ -21,7 +21,7 @@ describe.concurrent('esbuild', () => {
       ],
       logLevel: 'silent',
       bundle: true,
-      external: Object.keys(dependencies),
+      external: Object.keys(pkg.dependencies),
       platform: 'node',
       outdir: dist,
       format: 'esm',
@@ -41,7 +41,7 @@ describe.concurrent('esbuild', () => {
       ],
       logLevel: 'silent',
       bundle: true,
-      external: Object.keys(dependencies),
+      external: Object.keys(pkg.dependencies),
       platform: 'node',
       write: false,
       format: 'esm',

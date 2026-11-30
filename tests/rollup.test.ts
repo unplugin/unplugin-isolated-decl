@@ -4,8 +4,8 @@ import { outputToSnapshot } from '@sxzz/test-utils'
 import { rollup } from 'rollup'
 import Oxc from 'unplugin-oxc/rollup'
 import { describe, test } from 'vitest'
-import UnpluginIsolatedDecl from '../src/rollup'
-import { expectSnapshot } from './_utils'
+import UnpluginIsolatedDecl from '../src/rollup.ts'
+import { expectSnapshot } from './_utils.ts'
 
 describe.concurrent('rollup', () => {
   const fixtures = path.resolve(__dirname, 'fixtures')

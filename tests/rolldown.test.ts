@@ -2,7 +2,7 @@ import path from 'node:path'
 import { outputToSnapshot } from '@sxzz/test-utils'
 import { rolldown } from 'rolldown'
 import { expect, test } from 'vitest'
-import UnpluginIsolatedDecl from '../src/rolldown'
+import UnpluginIsolatedDecl from '../src/rolldown.ts'
 
 test('rolldown', async () => {
   const input = path.resolve(__dirname, 'fixtures/basic/main.ts')
