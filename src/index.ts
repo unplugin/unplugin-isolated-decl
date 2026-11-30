@@ -5,7 +5,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import MagicString from 'magic-string'
+import { MagicString } from 'magic-string'
 import { parse } from 'oxc-parser'
 import {
   createUnplugin,
