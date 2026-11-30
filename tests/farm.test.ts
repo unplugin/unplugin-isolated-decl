@@ -51,7 +51,10 @@ test.for([
         .filter(([filename]) =>
           extensions.some((ext) => filename.endsWith(`.d.${ext}`)),
         )
-        .map(([filename, source]) => [filename, source.toString()]),
+        .map(([filename, source]) => [
+          filename.replaceAll('\\', '/'),
+          source.toString(),
+        ]),
     )
     const modules = ['component', 'main', 'types', 'types2']
     expect(new Set(Object.keys(declarations))).toEqual(

@@ -1,7 +1,9 @@
 import { rm } from 'node:fs/promises'
 import path from 'node:path'
 
-await rm(path.resolve(__dirname, 'tests/temp'), {
-  force: true,
-  recursive: true,
-}).catch(() => {})
+export async function setup(): Promise<void> {
+  await rm(path.resolve(import.meta.dirname, 'tests/temp'), {
+    force: true,
+    recursive: true,
+  })
+}
