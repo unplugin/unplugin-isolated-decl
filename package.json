@@ -83,7 +83,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@farmfe/core": "^1.7.11",
+    "@farmfe/core": "^2.0.0",
     "@oxc-project/types": "^0.141.0",
     "@rollup/plugin-alias": "^6.0.0",
     "@swc/core": "^1.15.46",
