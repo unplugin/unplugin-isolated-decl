@@ -2,7 +2,7 @@
   "name": "unplugin-isolated-decl",
   "type": "module",
   "version": "0.17.1",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.31.0",
   "description": "A blazing-fast tool for generating isolated declarations.",
   "author": "Kevin Deng <sxzz@sxzz.moe>",
   "license": "MIT",
@@ -84,7 +84,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@farmfe/core": "^2.0.1",
-    "@oxc-project/types": "^0.160.0",
+    "@oxc-project/types": "^0.165.0",
     "@rollup/plugin-alias": "^6.0.1",
     "@swc/core": "^1.16.22",
     "@sxzz/eslint-config": "^8.9.2",
