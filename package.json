@@ -87,7 +87,7 @@
     "@oxc-project/types": "^0.160.0",
     "@rollup/plugin-alias": "^6.0.1",
     "@swc/core": "^1.16.22",
-    "@sxzz/eslint-config": "^8.9.2",
+    "@sxzz/eslint-config": "^9.0.0",
     "@sxzz/prettier-config": "^2.4.0",
     "@sxzz/test-utils": "^0.5.20",
     "@types/node": "^26.6.11",
